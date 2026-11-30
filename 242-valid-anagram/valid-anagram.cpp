@@ -2,38 +2,36 @@ class Solution {
 public:
     bool isAnagram(string s, string t) {
 
-        if(s.length()!=t.length()){
+        int n = s.length();
+        int m = t.length();
+
+        if(n != m){
             return false;
         }
 
-        string ss = s;
-        transform(ss.begin(), ss.end(), ss.begin(), ::tolower);
 
-        string st = t;
-        transform(st.begin(), st.end(), st.begin(), ::tolower);
-
-        unordered_map<char,int>mp;
+        unordered_map<char,int> mp;
 
         for(char c:s){
             mp[c]++;
         }
 
-        for(int i=0;i<t.size();i++){
+        for(char c:t){
+            
 
-            if(mp.find(t[i]) != mp.end()){
-                mp[t[i]]--;
-
-                if(mp[t[i]] == 0){
-                    mp.erase(t[i]);
+            if(mp.find(c) != mp.end()){
+               
+                    mp[c]--;
+                if(mp[c] == 0)
+                {
+                    mp.erase(c);
                 }
             }
             else
             {
                 return false;
             }
-
         }
-
 
         return true;
     }
