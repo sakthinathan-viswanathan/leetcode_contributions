@@ -1,40 +1,44 @@
 class Solution {
 public:
-    bool checkpalindrome(string s,int l,int r){
 
-        while(l<r){
-            if(s[l] != s[r]){
-                cout<<"s[l] "<<s[l]<<" s[r] "<<s[r]<<endl;
+    bool isvalidPalindrome(int s, int e,string str){
+
+        while(s < e){
+
+            if(str[s] != str[e]){
                 return false;
             }
-
-            l++;
-            r--;
+                s++;
+                e--;
         }
 
         return true;
     }
     bool isPalindrome(string s) {
 
-        int n = s.size();
+        int n = s.length();
 
-        if(s.size() == 1){
-            return true;
-        }
+         string pure = "";
 
-        string pure = "";
+        for(char c:s){
 
-        for(int i=0;i<n;i++){
-            if(isalnum(s[i])){
-                pure += tolower(s[i]);
+            if(isalnum(c)){
+                pure += tolower(c);
             }
         }
 
-        bool found = checkpalindrome(pure,0,pure.size()-1);
+        cout<<pure;
 
 
-
+        if(isvalidPalindrome(0,pure.length()-1,pure)){
+            return true;
+        }
+        else
+        {
+            return false;
+        }
         
-        return found;
+       
+        
     }
 };
