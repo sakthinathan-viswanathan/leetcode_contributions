@@ -17,17 +17,23 @@ public:
         }
 
         for(char c:t){
-            mp[c]--;
+           
+           if(mp.find(c) != mp.end()){
+                mp[c]--;
+
+                if(mp[c] == 0){
+                    mp.erase(c);
+                } 
+           }
+           else
+           {
+            return false;
+           }
+           
         }
 
 
-        for(int i=0;i<n;i++){
-            if(mp[s[i]] != 0){
-                return false;
-            }
-        }
-        
-
+     
         return true;
     }
 };
