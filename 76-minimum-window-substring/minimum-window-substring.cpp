@@ -3,35 +3,36 @@ public:
     string minWindow(string s, string t) {
 
         int n = s.size();
-
         int m = t.size();
 
         unordered_map<int,int>freq;
 
-        for(char c:t){
-            freq[c]++;
+        for(char ch:t){
+            freq[ch]++;
         }
-        
-        int min_len = INT_MAX;
-        int count = m;
-        int start = 0;
+
         int left = 0;
+        int count = m;
 
-        for(int right = 0;right<n;right++){
+        int min_len = INT_MAX;
 
-            if(freq[s[right]] > 0){
+        int start = 0;
+
+        for(int i=0;i<n;i++){
+
+            if(freq[s[i]] > 0){
                 count--;
             }
 
-            freq[s[right]]--;
-
+            freq[s[i]]--;
 
             while(count == 0){
-                if(right-left+1 < min_len){
-                    min_len = (right-left+1);
+
+                if( (i - left +1) < min_len){
+                    min_len = ( i - left + 1);
                     start = left;
                 }
-
+                
                 freq[s[left]]++;
 
                 if(freq[s[left]] > 0){
@@ -39,9 +40,11 @@ public:
                 }
 
                 left++;
+                
             }
-        }        
+        }
 
         return min_len == INT_MAX?"":s.substr(start,min_len);
+        
     }
 };
