@@ -3,40 +3,40 @@ public:
     bool checkInclusion(string s1, string s2) {
 
         int n = s1.size();
+
         int m = s2.size();
 
-        unordered_map<char,int>mp;
+        unordered_map<char,int>freq;
 
-        for(char c:s1){
-            mp[c]++;
+        for(char ch:s1){
+            freq[ch]++;
         }
 
-//        unordered_map<int,int>freq;
+
         int left = 0;
 
-        for(int right = 0;right<m;right++){
+        for(int i=0;i<m;i++){
 
-           
-            mp[s2[right]]--;
+            freq[s2[i]]--;
 
-            if(mp[s2[right]] == 0){
-                mp.erase(s2[right]);
+            if(freq[s2[i]] == 0){
+                freq.erase(s2[i]);
             }
 
-           if(mp.size() == 0){
-            return true;
-           }
+            if(freq.size() == 0){
+                return true;
+            }
 
-           while((right-left+1) >= n){
-                mp[s2[left]]++;
+            while((i - left + 1) >= n){
+                
+                freq[s2[left]]++;
 
-                if(mp[s2[left]] == 0){
-                    mp.erase(s2[left]);
+                if(freq[s2[left]] == 0){
+                    freq.erase(s2[left]);
                 }
 
                 left++;
-           }
-
+            }
         }
 
 
