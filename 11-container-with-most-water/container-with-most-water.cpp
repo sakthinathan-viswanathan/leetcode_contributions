@@ -7,28 +7,25 @@ public:
         int left = 0;
         int right = n-1;
 
-        int max_area = 0;
+        int res = INT_MIN;
+
 
         while(left < right){
-
-            int w = right-left;
-
+            int w = right - left;
             int h = min(height[left],height[right]);
 
-            int area = w * h;
 
-            max_area = max(max_area,area);
+            res = max(res,(w * h));
 
-            if(height[left] > height[right]){
-                right--;
+            if(height[left] < height[right]){
+                left++;
             }
             else
             {
-                left++;
+                right--;
             }
         }
 
-        return max_area;
-        
+        return res;
     }
 };
