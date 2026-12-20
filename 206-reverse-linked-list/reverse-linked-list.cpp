@@ -12,16 +12,21 @@ class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
 
+        if(head == nullptr){
+            return head;
+        }
+
         ListNode* cur = head;
         ListNode* pre = nullptr;
 
-        while(cur){
+        while(cur != nullptr){
 
-            ListNode* next = cur->next;
-            cur->next = pre;
+            ListNode* nxt = cur->next;
+            cur ->next = pre;
             pre = cur;
-            cur = next;
+            cur = nxt;
         }
+
 
         return pre;
         
